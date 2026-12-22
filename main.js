@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const { initUpdater, checkForUpdates } = require('./updater');
 
-const REPO_URL = 'https://github.com/Bohiti/checklistApp';
+const REPO_URL = 'https://github.com/xbohiti/checklistApp';
 
 const PRELOAD = path.join(__dirname, 'preload.js');
 const MAIN_HTML = path.join(__dirname, 'app', 'mainWindow', 'index.html');

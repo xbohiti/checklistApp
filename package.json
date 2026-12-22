@@ -10,13 +10,13 @@
   },
   "author": "Bo",
   "license": "MIT",
-  "homepage": "https://github.com/Bohiti/checklistApp",
+  "homepage": "https://github.com/xbohiti/checklistApp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Bohiti/checklistApp.git"
+    "url": "git+https://github.com/xbohiti/checklistApp.git"
   },
   "bugs": {
-    "url": "https://github.com/Bohiti/checklistApp/issues"
+    "url": "https://github.com/xbohiti/checklistApp/issues"
   },
   "devDependencies": {
     "electron": "^31.0.0",
@@ -37,7 +37,7 @@
     ],
     "publish": {
       "provider": "github",
-      "owner": "Bohiti",
+      "owner": "xbohiti",
       "repo": "checklistApp",
       "releaseType": "release"
     },

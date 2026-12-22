@@ -14,7 +14,7 @@ A lightweight desktop checklist app for Windows with always-on-top floating over
 
 ## Download
 
-Get the latest installer from the [Releases page](https://github.com/Bohiti/checklistApp/releases/latest):
+Get the latest installer from the [Releases page](https://github.com/xbohiti/checklistApp/releases/latest):
 
 - `Checklists Setup <version>.exe` - Windows installer (NSIS)
 
