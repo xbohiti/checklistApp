@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'" />
+  <title>Checklist</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="card">
+    <header id="header">
+      <div class="title-row">
+        <h2 id="list-name"></h2>
+        <div class="header-btns">
+          <button id="btn-uncheck-all" title="Uncheck all">Uncheck All</button>
+          <button id="btn-close" title="Hide overlay">✕</button>
+        </div>
+      </div>
+      <div class="opacity-row">
+        <span>Opacity</span>
+        <input type="range" id="opacity" min="30" max="100" value="92" title="Background opacity" />
+      </div>
+    </header>
+    <div id="progress"></div>
+    <ul id="items"></ul>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

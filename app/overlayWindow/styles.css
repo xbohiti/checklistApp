@@ -1,0 +1,161 @@
+:root {
+  --text: #e8eaf0;
+  --muted: #9aa0b5;
+  --danger: #ff6b6b;
+  --check: #2ecc71;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; background: transparent; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  --alpha: 0.92;
+}
+
+#card {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: rgba(19, 20, 28, var(--alpha));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+#header {
+  padding: 10px 12px 8px;
+  background: rgba(31, 33, 48, var(--alpha));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+#list-name {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-btns { display: flex; gap: 6px; -webkit-app-region: no-drag; }
+
+#btn-uncheck-all {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+#btn-uncheck-all:hover { background: rgba(255, 255, 255, 0.16); }
+#btn-uncheck-all:disabled { opacity: 0.4; cursor: default; }
+
+#btn-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#btn-close:hover { background: var(--danger); color: #fff; }
+
+.opacity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  -webkit-app-region: no-drag;
+}
+.opacity-row input[type="range"] { flex: 1; accent-color: var(--check); }
+
+/* ---------- Progress ---------- */
+#progress { padding: 6px 14px 0; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Items ---------- */
+#items { list-style: none; overflow-y: auto; padding: 6px 8px 12px; flex: 1; }
+
+.overlay-empty { padding: 14px; color: var(--muted); font-size: 12px; text-align: center; }
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.item-row:hover { background: rgba(255, 255, 255, 0.06); }
+
+.item-row .checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+}
+.item-row .checkbox.checked { background: var(--check); border-color: var(--check); color: #fff; }
+.item-row .checkbox.checked svg { display: block; }
+
+.item-row .item-text { flex: 1; font-size: 13px; word-break: break-word; }
+.item-row.done .item-text { text-decoration: line-through; color: var(--muted); }
+
+.item-row .drag-handle { color: var(--muted); font-size: 12px; letter-spacing: 1px; cursor: grab; flex-shrink: 0; }
+.item-row .drag-handle:active { cursor: grabbing; }
+.item-row.dragging { opacity: 0.35; }
+.item-row.drop-before { box-shadow: 0 -2px 0 var(--check); }
+.item-row.drop-after { box-shadow: 0 2px 0 var(--check); }
+
+.item-row .item-action { visibility: hidden; flex-shrink: 0; }
+.item-row:hover .item-action { visibility: visible; }
+.item-row .item-action.sure { visibility: visible; background: var(--danger); color: #fff; }
+
+.ov-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  line-height: 1;
+}
+.ov-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--text); }
+
+.item-edit-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--check);
+  border-radius: 5px;
+  color: var(--text);
+  padding: 2px 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }

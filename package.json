@@ -1,0 +1,61 @@
+{
+  "name": "checklist-windows",
+  "version": "1.0.0",
+  "description": "Desktop checklist app with always-on-top overlay windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
+  },
+  "author": "Bo",
+  "license": "MIT",
+  "homepage": "https://github.com/Bohiti/checklistApp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bohiti/checklistApp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Bohiti/checklistApp/issues"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.checklist.windows",
+    "productName": "Checklists",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "updater.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "Bohiti",
+      "repo": "checklistApp",
+      "releaseType": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Checklists"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}
