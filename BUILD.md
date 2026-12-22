@@ -46,8 +46,14 @@ Installed copies update themselves from GitHub Releases via `electron-updater`
 
 1. `npm version patch` (or minor/major) - bumps the version and tags it.
 2. `git push --follow-tags`
-3. The `Release` GitHub Actions workflow builds the installer and publishes it, plus
-   `latest.yml` / the `.blockmap`, to a new GitHub Release.
+3. The `Release` GitHub Actions workflow builds the installer (`npm run dist`,
+   which never publishes) and then uploads the installer, its `.blockmap` and
+   `latest.yml` to a new GitHub Release with the `gh` CLI, verifying afterwards that
+   the release really contains them and that `latest.yml` points at the uploaded
+   installer.
+
+   (This explicit upload replaces electron-builder's own GitHub publisher, which
+   silently uploaded only the `.blockmap` and left the release without an installer.)
 
 The workflow needs `contents: write` (already set) and uses the built-in
 `GITHUB_TOKEN` - no extra secrets to configure.
