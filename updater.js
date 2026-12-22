@@ -2,7 +2,6 @@ const { app, BrowserWindow, dialog } = require('electron');
 const { autoUpdater } = require('electron-updater');
 
 const FIRST_CHECK_DELAY_MS = 15 * 1000; // let the app settle after launch
-const CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // re-check every 4 hours
 
 let manualCheck = false;
 let checking = false;
@@ -87,7 +86,6 @@ function initUpdater() {
   });
 
   setTimeout(() => checkForUpdates(false), FIRST_CHECK_DELAY_MS);
-  setInterval(() => checkForUpdates(false), CHECK_INTERVAL_MS);
 }
 
 async function checkForUpdates(manual = true) {
